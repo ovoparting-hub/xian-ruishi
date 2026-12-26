@@ -287,83 +287,146 @@
       .book-result dd { margin: 0; font-weight: 600; }
       .book-result .tip { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
 
-      /* ---------- Products ---------- */
-      .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      @media (min-width: 680px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+      /* ---------- Products: clean white large-image shop style ---------- */
+      .shop-panel {
+        background: #ffffff; color: #141414; border-radius: 18px;
+        box-shadow: var(--shadow); padding: 6px 16px 20px;
+      }
+      .product-tabs {
+        display: flex; gap: 28px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; border-bottom: 1px solid #e6e6e6;
+        margin: 0 -16px; padding: 0 16px;
+      }
+      .product-tabs::-webkit-scrollbar { display: none; }
+      .product-tab {
+        flex: none; border: none; background: none; cursor: pointer; font-family: inherit;
+        font-size: 16px; color: #767676; padding: 14px 2px 12px; min-height: 48px;
+        white-space: nowrap; position: relative; -webkit-tap-highlight-color: transparent;
+      }
+      .product-tab[aria-pressed="true"] { color: #141414; font-weight: 700; }
+      .product-tab[aria-pressed="true"]::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+        height: 3px; background: #141414;
+      }
+      .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; padding-top: 20px; }
+      @media (min-width: 680px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 30px 18px; } }
       .product-card {
-        background: var(--surface); border: none; border-radius: 16px; box-shadow: var(--shadow);
-        padding: 0 0 16px; text-align: left; cursor: pointer; font-family: inherit; color: var(--ink);
-        overflow: hidden; display: flex; flex-direction: column; width: 100%;
+        background: #ffffff; border: none; padding: 0; text-align: left; cursor: pointer;
+        font-family: inherit; color: #141414; display: flex; flex-direction: column; width: 100%;
+        -webkit-tap-highlight-color: transparent;
       }
-      .product-card:active { transform: scale(.985); }
+      .product-card:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
       .product-visual {
-        background: var(--surface-2); color: var(--brand);
+        background: #f5f5f5; border-radius: 6px; aspect-ratio: 4 / 3;
         display: flex; align-items: center; justify-content: center;
-        padding: 26px 12px 20px; position: relative;
+        position: relative; overflow: hidden; width: 100%;
       }
-      .product-visual svg { width: 76px; height: 76px; }
+      .product-visual svg { width: 94%; height: auto; display: block; transition: transform .25s ease; }
+      @media (hover: hover) {
+        .product-card:hover .product-visual { background: #eeeeee; }
+        .product-card:hover .product-visual svg { transform: scale(1.04); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .product-visual svg { transition: none; }
+        .product-card:hover .product-visual svg { transform: none; }
+      }
       .product-badge {
-        position: absolute; top: 10px; left: 10px;
-        background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
-        border-radius: 999px; padding: 2px 9px;
+        position: absolute; top: 0; left: 0; z-index: 1;
+        background: #141414; color: #fff; font-size: 11px; font-weight: 700;
+        letter-spacing: .06em; padding: 4px 9px; border-radius: 0 0 6px 0;
       }
-      .product-body { padding: 14px 16px 0; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-      .product-cat { color: var(--brand-deep); font-size: 12px; font-weight: 700; }
-      .product-name { font-size: 16px; font-weight: 700; line-height: 1.35; }
-      .product-desc { color: var(--muted); font-size: 13px; line-height: 1.5; }
-      .product-price { margin-top: auto; padding-top: 8px; color: var(--accent); font-weight: 700; font-size: 14px; }
-      .product-cta { color: var(--brand); font-size: 13px; font-weight: 600; }
-      .product-note { color: var(--muted); font-size: 13px; margin: 12px 2px 0; }
+      .product-badge.is-red { background: #d7000f; }
+      .product-body { padding: 12px 2px 0; display: flex; flex-direction: column; gap: 3px; flex: 1; width: 100%; }
+      .product-cat { color: #8a8a8a; font-size: 12px; letter-spacing: .08em; }
+      .product-name { font-size: 16px; font-weight: 600; line-height: 1.4; }
+      .product-desc {
+        color: #767676; font-size: 13px; line-height: 1.5;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .product-price { margin-top: auto; padding-top: 8px; color: #d7000f; font-weight: 800; font-size: 18px; letter-spacing: .01em; }
+      .product-cta { color: #141414; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+      .product-note { color: #767676; font-size: 13px; margin: 22px 2px 0; padding-top: 14px; border-top: 1px solid #e6e6e6; }
+      .product-empty { color: #767676; text-align: center; padding: 36px 0; font-size: 14px; grid-column: 1 / -1; }
 
       /* ---------- Product detail modal ---------- */
       .modal-backdrop {
         position: fixed; inset: 0; z-index: 60; display: none;
-        background: rgba(6, 32, 42, .55);
+        background: rgba(10, 10, 10, .55);
         align-items: flex-end; justify-content: center;
       }
       .modal-backdrop.open { display: flex; }
       .modal-sheet {
-        background: var(--surface); color: var(--ink); width: 100%; max-width: 640px;
-        max-height: 92dvh; overflow-y: auto; border-radius: 22px 22px 0 0;
-        padding: 0 20px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: #ffffff; color: #141414; width: 100%; max-width: 660px;
+        max-height: 92dvh; overflow-y: auto; border-radius: 18px 18px 0 0;
+        padding: 0 20px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       @media (min-width: 680px) {
         .modal-backdrop { align-items: center; padding: 24px; }
-        .modal-sheet { border-radius: 22px; max-height: 88dvh; }
+        .modal-sheet { border-radius: 14px; max-height: 90dvh; }
       }
       .modal-visual {
-        background: var(--surface-2); color: var(--brand);
-        margin: 0 -20px; padding: 30px 20px 24px; position: relative;
+        background: #f5f5f5; margin: 0 -20px; padding: 26px 16px 18px; position: relative;
         display: flex; align-items: center; justify-content: center;
       }
-      .modal-visual svg { width: 96px; height: 96px; }
+      .modal-visual svg { width: min(520px, 96%); height: auto; display: block; }
+      .modal-visual .product-badge { top: 12px; left: 12px; border-radius: 4px; }
       .modal-close {
         position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
-        border: none; border-radius: 50%; background: var(--surface); color: var(--ink);
-        font-size: 18px; cursor: pointer; line-height: 1; font-family: inherit;
-        box-shadow: var(--shadow);
+        border: none; border-radius: 50%; background: #ffffff; color: #141414;
+        font-size: 17px; cursor: pointer; line-height: 1; font-family: inherit;
+        box-shadow: 0 1px 6px rgba(0,0,0,.14);
       }
-      .modal-cat { color: var(--brand-deep); font-size: 13px; font-weight: 700; margin-top: 18px; }
-      .modal-title { margin: 4px 0 0; font-size: 22px; line-height: 1.3; }
-      .modal-price { color: var(--accent); font-weight: 700; font-size: 16px; margin-top: 8px; }
-      .modal-intro { font-size: 15px; line-height: 1.8; margin: 12px 0 0; }
-      .modal-points { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14px; }
+      .modal-cat { color: #8a8a8a; font-size: 13px; letter-spacing: .08em; margin-top: 20px; }
+      .modal-title { margin: 4px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; }
+      .modal-price { color: #d7000f; font-weight: 800; font-size: 22px; margin-top: 10px; }
+      .modal-price small { color: #767676; font-size: 13px; font-weight: 400; margin-left: 8px; }
+      .modal-intro { font-size: 15px; line-height: 1.8; margin: 12px 0 0; color: #333; }
+      .opt-group { margin-top: 20px; }
+      .opt-label { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+      .opt-label .opt-current { font-weight: 400; color: #767676; margin-left: 6px; }
+      .opt-row { display: flex; flex-wrap: wrap; gap: 9px; }
+      .opt-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid #cfcfcf; background: #ffffff; color: #141414;
+        border-radius: 4px; padding: 10px 16px; font-size: 14px; cursor: pointer;
+        font-family: inherit; min-height: 44px; -webkit-tap-highlight-color: transparent;
+      }
+      .opt-btn .swatch {
+        width: 16px; height: 16px; border-radius: 50%; flex: none;
+        border: 1px solid rgba(0,0,0,.22);
+      }
+      .opt-btn[aria-pressed="true"] {
+        border-color: #141414; box-shadow: inset 0 0 0 1px #141414; font-weight: 700;
+      }
+      .opt-summary {
+        margin-top: 20px; background: #f5f5f5; border-radius: 6px;
+        padding: 12px 14px; font-size: 14px; color: #333;
+      }
+      .opt-summary b { color: #141414; }
+      .modal-points { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; color: #333; }
       .modal-points li { padding-left: 18px; position: relative; }
       .modal-points li::before {
         content: ""; position: absolute; left: 2px; top: 9px;
-        width: 7px; height: 7px; border-radius: 50%; background: var(--brand);
+        width: 7px; height: 7px; border-radius: 50%; background: #d7000f;
       }
-      .modal-stores-head { margin: 22px 0 4px; font-size: 17px; }
-      .modal-stores-sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+      .modal-stores-head { margin: 26px 0 4px; font-size: 18px; padding-top: 20px; border-top: 1px solid #e6e6e6; }
+      .modal-stores-sub { color: #767676; font-size: 13px; margin: 0 0 14px; }
       .modal-store {
-        border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 14px;
+        border: 1px solid #e3e3e3; border-radius: 8px; padding: 14px;
         display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;
       }
       .modal-store .ms-info { flex: 1; min-width: 190px; }
       .modal-store .ms-name { font-weight: 700; font-size: 15px; }
-      .modal-store .ms-line { color: var(--muted); font-size: 13px; margin-top: 2px; }
+      .modal-store .ms-line { color: #767676; font-size: 13px; margin-top: 2px; }
       .modal-store .ms-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-      .modal-store .ms-actions .btn { padding: 9px 16px; font-size: 14px; min-height: 42px; }
+      .modal-store .ms-actions .btn { padding: 10px 16px; font-size: 14px; min-height: 44px; border-radius: 6px; }
+      .modal-sheet .btn-brand { background: #141414; color: #ffffff; }
+      .modal-sheet .btn-outline { background: #ffffff; color: #141414; border: 1.5px solid #141414; }
+      .modal-sheet .no-phone {
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 6px; background: #f0f0f0; color: #8a8a8a;
+        font-size: 14px; min-height: 44px; padding: 0 16px;
+      }
 
       footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.8; }
     </style>
@@ -506,11 +569,13 @@
       <section id="products" aria-label="商品展示">
         <div class="sec-head">
           <h2>商品展示</h2>
-          <span class="sub">点商品看详情，电话咨询或到店购买</span>
+          <span class="sub">按分类挑款式，点商品选颜色尺寸，电话或到店购买</span>
         </div>
-        <div class="chips" id="product-chips" role="group" aria-label="按分类筛选商品"></div>
-        <div class="product-grid" id="product-grid"></div>
-        <p class="product-note">以下为示例商品，价格待定，以各门店实际售价为准；本页只展示，不在线付款。</p>
+        <div class="shop-panel">
+          <div class="product-tabs" id="product-chips" role="group" aria-label="按分类筛选商品"></div>
+          <div class="product-grid" id="product-grid"></div>
+          <p class="product-note">以下为示例商品，价格待定，以各门店实际售价为准；本页只展示，不在线付款，电话咨询或到店购买。</p>
+        </div>
       </section>
 
       <section id="stores" aria-label="门店列表">
@@ -799,61 +864,170 @@
         }).join("");
       })();
 
-      /* ---------- 商品展示（示例占位，与小程序同步） ---------- */
-      var PRODUCT_ICONS = {
-        lens: '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><circle cx="48" cy="48" r="34"/><circle cx="48" cy="48" r="20" stroke-dasharray="4 7"/><path d="M30 32a24 24 0 0 1 12-9"/><circle cx="48" cy="48" r="3" fill="currentColor" stroke="none"/></svg>',
-        ortho: '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 48c10-16 24-24 40-24s30 8 40 24c-10 16-24 24-40 24S18 64 8 48Z"/><circle cx="48" cy="48" r="15"/><path d="M36 40a15 15 0 0 1 24 0" stroke-dasharray="3 6"/><circle cx="48" cy="48" r="3" fill="currentColor" stroke="none"/></svg>',
-        frame: '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="36" width="32" height="26" rx="9"/><rect x="56" y="36" width="32" height="26" rx="9"/><path d="M40 44c4-4 12-4 16 0"/><path d="M8 42 4 32M88 42l4-10"/></svg>',
-        care: '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M48 10c8 13 20 24 20 38a20 20 0 1 1-40 0c0-14 12-25 20-38Z"/><path d="M39 52a10 10 0 0 0 7 11"/></svg>'
-      };
+      /* ---------- 商品展示（示例占位，白底大图风格，与小程序同步） ---------- */
+      // 原创线条插图：按款式画大图，颜色随所选颜色变化
+      function productVisual(p, color) {
+        var c = color || "#1c1c1c";
+        var lensFill = 'fill="rgba(120,180,205,.16)"';
+        var sunFill = 'fill="rgba(24,28,32,.88)"';
+        var shine = '<path d="M62 138 L104 84" stroke="rgba(255,255,255,.55)" stroke-width="9" stroke-linecap="round"/><path d="M228 138 L270 84" stroke="rgba(255,255,255,.55)" stroke-width="9" stroke-linecap="round"/>';
+        var body = "";
+        if (p.visual === "rect" || p.visual === "kids") {
+          var rx = p.visual === "kids" ? 36 : 16;
+          var y = p.visual === "kids" ? 66 : 62, h = p.visual === "kids" ? 88 : 92;
+          body =
+            '<path d="M30 82 L8 62 M310 82 L332 62" stroke="' + c + '" stroke-width="8" stroke-linecap="round"/>' +
+            '<rect x="30" y="' + y + '" width="116" height="' + h + '" rx="' + rx + '" ' + lensFill + ' stroke="' + c + '" stroke-width="9"/>' +
+            '<rect x="194" y="' + y + '" width="116" height="' + h + '" rx="' + rx + '" ' + lensFill + ' stroke="' + c + '" stroke-width="9"/>' +
+            '<path d="M146 88 Q170 72 194 88" fill="none" stroke="' + c + '" stroke-width="8" stroke-linecap="round"/>' +
+            (p.visual === "kids"
+              ? '<circle cx="52" cy="88" r="5" fill="' + c + '"/><circle cx="288" cy="88" r="5" fill="' + c + '"/>'
+              : '<path d="M58 132 L92 88" stroke="rgba(255,255,255,.7)" stroke-width="8" stroke-linecap="round"/><path d="M222 132 L256 88" stroke="rgba(255,255,255,.7)" stroke-width="8" stroke-linecap="round"/>');
+        } else if (p.visual === "round") {
+          body =
+            '<path d="M38 84 L10 64 M302 84 L330 64" stroke="' + c + '" stroke-width="7" stroke-linecap="round"/>' +
+            '<circle cx="90" cy="108" r="54" ' + lensFill + ' stroke="' + c + '" stroke-width="8"/>' +
+            '<circle cx="250" cy="108" r="54" ' + lensFill + ' stroke="' + c + '" stroke-width="8"/>' +
+            '<path d="M144 92 Q170 76 196 92" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="round"/>' +
+            '<path d="M60 136 L96 86" stroke="rgba(255,255,255,.7)" stroke-width="8" stroke-linecap="round"/><path d="M220 136 L256 86" stroke="rgba(255,255,255,.7)" stroke-width="8" stroke-linecap="round"/>';
+        } else if (p.visual === "sun" || p.visual === "sunKids") {
+          var r2 = p.visual === "sunKids" ? 34 : 14;
+          body =
+            '<path d="M28 76 L6 56 M312 76 L334 56" stroke="' + c + '" stroke-width="9" stroke-linecap="round"/>' +
+            '<rect x="28" y="58" width="120" height="96" rx="' + r2 + '" ' + sunFill + ' stroke="' + c + '" stroke-width="9"/>' +
+            '<rect x="192" y="58" width="120" height="96" rx="' + r2 + '" ' + sunFill + ' stroke="' + c + '" stroke-width="9"/>' +
+            '<path d="M148 80 Q170 66 192 80" fill="none" stroke="' + c + '" stroke-width="8" stroke-linecap="round"/>' + shine;
+        } else if (p.visual === "lensPair") {
+          body =
+            '<circle cx="112" cy="104" r="66" ' + lensFill + ' stroke="' + c + '" stroke-width="5"/>' +
+            '<circle cx="228" cy="104" r="66" ' + lensFill + ' stroke="' + c + '" stroke-width="5"/>' +
+            '<circle cx="112" cy="104" r="42" fill="none" stroke="' + c + '" stroke-width="3" stroke-dasharray="4 8" opacity=".65"/>' +
+            '<circle cx="228" cy="104" r="42" fill="none" stroke="' + c + '" stroke-width="3" stroke-dasharray="4 8" opacity=".65"/>' +
+            '<path d="M72 74a52 52 0 0 1 26-20M188 74a52 52 0 0 1 26-20" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="7" stroke-linecap="round"/>' +
+            '<circle cx="112" cy="104" r="4" fill="' + c + '"/><circle cx="228" cy="104" r="4" fill="' + c + '"/>';
+        } else if (p.visual === "ortho") {
+          body =
+            '<path d="M26 104C62 52 112 34 170 34s108 18 144 70c-36 52-86 70-144 70S62 156 26 104Z" fill="#ffffff" stroke="' + c + '" stroke-width="6"/>' +
+            '<circle cx="170" cy="104" r="46" fill="rgba(90,140,170,.35)" stroke="' + c + '" stroke-width="5"/>' +
+            '<circle cx="170" cy="104" r="19" fill="#1c1c1c"/>' +
+            '<path d="M132 78a46 46 0 0 1 76 0" fill="none" stroke="#d7000f" stroke-width="5" stroke-dasharray="4 8" stroke-linecap="round"/>' +
+            '<circle cx="184" cy="90" r="6" fill="#ffffff"/>';
+        } else { /* care */
+          body =
+            '<rect x="128" y="30" width="84" height="30" rx="7" fill="' + c + '"/>' +
+            '<path d="M138 60h64l12 26v82a14 14 0 0 1-14 14h-60a14 14 0 0 1-14-14V86Z" fill="#ffffff" stroke="' + c + '" stroke-width="6"/>' +
+            '<path d="M170 96c9 13 17 21 17 31a17 17 0 1 1-34 0c0-10 8-18 17-31Z" fill="rgba(90,160,200,.45)" stroke="' + c + '" stroke-width="4"/>' +
+            '<path d="M146 158h48" stroke="' + c + '" stroke-width="5" stroke-linecap="round" opacity=".5"/>' +
+            '<path d="M92 66c5 8 10 12 10 18a10 10 0 1 1-20 0c0-6 5-10 10-18ZM248 66c5 8 10 12 10 18a10 10 0 1 1-20 0c0-6 5-10 10-18Z" fill="rgba(90,160,200,.35)"/>';
+        }
+        return '<svg viewBox="0 0 340 210" role="img" aria-label="' + esc(p.name) + '示意图">' + body + "</svg>";
+      }
+
       var PRODUCTS = [
-        { id: "myopia-lens", name: "青少年近视防控镜片", cat: "镜片", icon: "lens",
+        { id: "myopia-lens", name: "青少年近视防控镜片", cats: ["镜片", "儿童"], visual: "lensPair",
+          badge: "防控", badgeRed: true,
           desc: "为青少年验配的近视防控功能镜片",
           intro: "针对青少年近视进展设计的防控型镜片，需先到店做视力检查与验光，再根据度数、眼轴等情况由验光师评估是否适合、选哪一款。",
-          points: ["到店验光后按处方定制", "配镜后按门店建议定期复查视力", "具体品牌、型号与价格电话或到店咨询"] },
-        { id: "ortho-k", name: "角膜塑形镜", cat: "角膜塑形镜", icon: "ortho",
+          points: ["到店验光后按处方定制", "配镜后按门店建议定期复查视力", "具体品牌、型号与价格电话或到店咨询"],
+          colorLabel: "镜片颜色", colors: [{ name: "透明无色", hex: "#5b7d8c" }],
+          sizeLabel: "规格", sizes: ["按处方定制"] },
+        { id: "ortho-k", name: "角膜塑形镜", cats: ["镜片", "儿童"], visual: "ortho",
+          badge: "夜戴塑形", badgeRed: false,
           desc: "夜间佩戴、白天摘镜的塑形镜片",
           intro: "夜间睡眠时佩戴的硬性角膜接触镜，通过暂时改变角膜形态，让白天不戴眼镜也能看清。属于医疗器械，必须到店检查评估、试戴适配后才能验配。",
-          points: ["验配前需做眼部检查，确认是否适合", "取镜后按医嘱复查，学习摘戴与护理", "具体品牌与价格电话或到店咨询"] },
-        { id: "kids-frame", name: "儿童镜架", cat: "镜架", icon: "frame",
+          points: ["验配前需做眼部检查，确认是否适合", "取镜后按医嘱复查，学习摘戴与护理", "具体品牌与价格电话或到店咨询"],
+          colorLabel: "镜片颜色", colors: [{ name: "透明无色", hex: "#3d5a6b" }],
+          sizeLabel: "规格", sizes: ["按检查适配"] },
+        { id: "kids-frame", name: "儿童轻盈镜架", cats: ["镜架", "儿童"], visual: "kids",
+          badge: "轻盈", badgeRed: false,
           desc: "轻便耐用的儿童专用镜架",
           intro: "为儿童脸型设计的轻质镜架，款式、颜色到店试戴挑选，配合验光度数一起配镜。孩子长得快，建议定期到店检查镜架贴合与度数变化。",
-          points: ["多款式多颜色，到店试戴挑选", "可与防控镜片、普通镜片搭配验配", "具体款式与价格电话或到店咨询"] },
-        { id: "eye-care", name: "护眼用品", cat: "护眼用品", icon: "care",
+          points: ["多款式多颜色，到店试戴挑选", "可与防控镜片、普通镜片搭配验配", "具体款式与价格电话或到店咨询"],
+          colorLabel: "颜色", colors: [
+            { name: "活力蓝", hex: "#1f6fd6" }, { name: "樱花粉", hex: "#e56b9a" },
+            { name: "黑色", hex: "#1c1c1c" }, { name: "透明紫", hex: "#8b6fc7" }],
+          sizeLabel: "尺寸", sizes: ["小号", "中号", "大号"] },
+        { id: "adult-frame", name: "成人简约镜架", cats: ["镜架"], visual: "rect",
+          badge: "简约", badgeRed: false,
+          desc: "百搭方框，日常通勤都好配",
+          intro: "线条干净的成人简约镜架，方框、圆框等款式到店试戴挑选，配合验光度数一起配镜。",
+          points: ["多款式多颜色，到店试戴挑选", "可搭配普通镜片、防蓝光镜片验配", "具体款式与价格电话或到店咨询"],
+          colorLabel: "颜色", colors: [
+            { name: "黑色", hex: "#1c1c1c" }, { name: "玳瑁色", hex: "#7a4a21" },
+            { name: "透明灰", hex: "#9aa3a8" }, { name: "深蓝色", hex: "#1e3a5f" }],
+          sizeLabel: "尺寸", sizes: ["小号", "中号", "大号"] },
+        { id: "sun-adult", name: "时尚太阳镜", cats: ["太阳镜"], visual: "sun",
+          badge: "新品", badgeRed: true,
+          desc: "大框遮阳，出行拍照都出片",
+          intro: "成人时尚太阳镜，多款框型与镜片颜色到店试戴挑选；也可咨询能否按度数定制近视太阳镜。",
+          points: ["多框型多颜色，到店试戴挑选", "近视定制请电话或到店咨询", "具体款式与价格电话或到店咨询"],
+          colorLabel: "颜色", colors: [
+            { name: "黑色", hex: "#1c1c1c" }, { name: "玳瑁色", hex: "#7a4a21" },
+            { name: "墨绿色", hex: "#1f4d3a" }],
+          sizeLabel: "尺寸", sizes: ["中号", "大号"] },
+        { id: "sun-kids", name: "儿童太阳镜", cats: ["太阳镜", "儿童"], visual: "sunKids",
+          badge: "儿童", badgeRed: false,
+          desc: "圆润边框，护眼又可爱",
+          intro: "为儿童脸型设计的太阳镜，边框圆润、佩戴轻便，颜色款式到店试戴挑选。",
+          points: ["圆润边框设计，佩戴更贴合", "多颜色可选，到店试戴挑选", "具体款式与价格电话或到店咨询"],
+          colorLabel: "颜色", colors: [
+            { name: "活力蓝", hex: "#1f6fd6" }, { name: "樱花粉", hex: "#e56b9a" },
+            { name: "柠檬黄", hex: "#d9a400" }],
+          sizeLabel: "尺寸", sizes: ["小号", "中号"] },
+        { id: "blue-light", name: "防蓝光镜片", cats: ["镜片"], visual: "round",
+          badge: "办公", badgeRed: false,
+          desc: "长时间看屏幕人群的镜片选择",
+          intro: "面向长时间使用电脑、手机人群的防蓝光镜片，可按验光度数定制，也可咨询平光款；选哪一款到店由验光师结合用眼情况建议。",
+          points: ["到店验光后按处方定制", "可咨询平光款", "具体品牌、型号与价格电话或到店咨询"],
+          colorLabel: "镜片颜色", colors: [{ name: "透明无色", hex: "#4a4a4a" }, { name: "浅茶色", hex: "#a06a35" }],
+          sizeLabel: "规格", sizes: ["按处方定制", "平光"] },
+        { id: "eye-care", name: "护眼用品", cats: ["护眼用品"], visual: "care",
+          badge: "日常护理", badgeRed: false,
           desc: "日常护眼与镜片护理用品",
           intro: "日常眼部护理与眼镜、角膜塑形镜的护理用品，如护理液、润眼类产品等。各门店在售品类不同，购买前可先电话确认库存。",
-          points: ["角膜塑形镜护理用品请按医嘱选用", "各门店库存不同，建议先电话确认", "具体品类与价格电话或到店咨询"] }
+          points: ["角膜塑形镜护理用品请按医嘱选用", "各门店库存不同，建议先电话确认", "具体品类与价格电话或到店咨询"],
+          colorLabel: "品类", colors: [
+            { name: "护理液", hex: "#1f6f8c" }, { name: "润眼用品", hex: "#2e8a6b" },
+            { name: "清洁用品", hex: "#6b7a85" }],
+          sizeLabel: "规格", sizes: ["标准装"] }
       ];
+      var PRODUCT_CATS = ["全部", "镜架", "镜片", "太阳镜", "儿童", "护眼用品"];
       var productFilter = "全部";
       function renderProductChips() {
-        var cats = ["全部"];
-        PRODUCTS.forEach(function (p) { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); });
         var box = document.getElementById("product-chips");
-        box.innerHTML = cats.map(function (c) {
-          return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (productFilter === c) + '">' + esc(c) + "</button>";
+        box.innerHTML = PRODUCT_CATS.map(function (c) {
+          return '<button type="button" class="product-tab" data-cat="' + esc(c) + '" aria-pressed="' + (productFilter === c) + '">' + esc(c) + "</button>";
         }).join("");
-        box.querySelectorAll(".chip").forEach(function (chip) {
-          chip.addEventListener("click", function () {
-            productFilter = chip.getAttribute("data-cat");
+        box.querySelectorAll(".product-tab").forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            productFilter = tab.getAttribute("data-cat");
             renderProductChips();
             renderProducts();
           });
         });
       }
       function renderProducts() {
-        var list = PRODUCTS.filter(function (p) { return productFilter === "全部" || p.cat === productFilter; });
-        document.getElementById("product-grid").innerHTML = list.map(function (p) {
+        var list = PRODUCTS.filter(function (p) {
+          return productFilter === "全部" || p.cats.indexOf(productFilter) >= 0;
+        });
+        var grid = document.getElementById("product-grid");
+        if (!list.length) {
+          grid.innerHTML = '<p class="product-empty">该分类暂无商品。</p>';
+          return;
+        }
+        grid.innerHTML = list.map(function (p) {
           return '<button type="button" class="product-card" data-product="' + p.id + '" aria-label="查看' + esc(p.name) + '详情">' +
-            '<span class="product-visual">' + PRODUCT_ICONS[p.icon] + '<span class="product-badge">示例</span></span>' +
+            '<span class="product-visual">' + productVisual(p, p.colors[0].hex) +
+              '<span class="product-badge' + (p.badgeRed ? " is-red" : "") + '">' + esc(p.badge) + "</span></span>" +
             '<span class="product-body">' +
-              '<span class="product-cat">' + esc(p.cat) + "</span>" +
+              '<span class="product-cat">' + esc(p.cats.join(" · ")) + "</span>" +
               '<span class="product-name">' + esc(p.name) + "</span>" +
               '<span class="product-desc">' + esc(p.desc) + "</span>" +
               '<span class="product-price">示例 · 价格待定</span>' +
-              '<span class="product-cta">查看详情 · 电话咨询 ›</span>' +
+              '<span class="product-cta">查看详情</span>' +
             "</span></button>";
         }).join("");
-        document.querySelectorAll(".product-card").forEach(function (card) {
+        grid.querySelectorAll(".product-card").forEach(function (card) {
           card.addEventListener("click", function () { openProduct(card.getAttribute("data-product")); });
         });
       }
@@ -865,30 +1039,67 @@
         PRODUCTS.forEach(function (x) { if (x.id === id) p = x; });
         if (!p) return;
         lastFocus = document.activeElement;
+        var selColor = 0, selSize = 0;
         var storesHtml = STORES.map(function (s) {
           var line = [s.address];
           if (s.hours) line.push("营业 " + s.hours);
           var call = s.phone
             ? '<a class="btn btn-brand" href="tel:' + s.phone.replace(/-/g, "") + '">电话咨询 ' + esc(s.phone) + "</a>"
-            : '<span class="no-phone" style="padding:0 16px">电话待补充</span>';
+            : '<span class="no-phone">电话待补充</span>';
           return '<div class="modal-store"><div class="ms-info">' +
             '<div class="ms-name">' + esc(s.name) + "</div>" +
             '<div class="ms-line">' + esc(line.join(" · ")) + "</div></div>" +
             '<div class="ms-actions">' + call +
-            '<a class="btn btn-outline" href="' + navUrl(s) + '" target="_blank" rel="noopener">到店购买</a></div></div>';
+            '<a class="btn btn-outline" href="' + navUrl(s) + '" target="_blank" rel="noopener">导航到店</a></div></div>';
         }).join("");
+        function optButtons(items, kind) {
+          return items.map(function (it, i) {
+            var name = kind === "color" ? it.name : it;
+            var swatch = kind === "color"
+              ? '<span class="swatch" style="background:' + esc(it.hex) + '"></span>' : "";
+            return '<button type="button" class="opt-btn" data-kind="' + kind + '" data-index="' + i +
+              '" aria-pressed="' + (i === 0) + '">' + swatch + esc(name) + "</button>";
+          }).join("");
+        }
         modalSheet.innerHTML =
-          '<div class="modal-visual">' + PRODUCT_ICONS[p.icon] +
-            '<span class="product-badge">示例</span>' +
+          '<div class="modal-visual"><span id="modal-visual-svg">' + productVisual(p, p.colors[0].hex) + "</span>" +
+            '<span class="product-badge' + (p.badgeRed ? " is-red" : "") + '">' + esc(p.badge) + "</span>" +
             '<button type="button" class="modal-close" id="modal-close" aria-label="关闭详情">✕</button></div>' +
-          '<div class="modal-cat">' + esc(p.cat) + "</div>" +
+          '<div class="modal-cat">' + esc(p.cats.join(" · ")) + "</div>" +
           '<h3 class="modal-title" id="modal-title">' + esc(p.name) + "</h3>" +
-          '<div class="modal-price">示例 · 价格待定</div>' +
+          '<div class="modal-price">示例 · 价格待定<small>以各门店实际售价为准</small></div>' +
           '<p class="modal-intro">' + esc(p.intro) + "</p>" +
+          '<div class="opt-group"><div class="opt-label">' + esc(p.colorLabel) +
+            '<span class="opt-current" id="opt-color-current">' + esc(p.colors[0].name) + "</span></div>" +
+            '<div class="opt-row">' + optButtons(p.colors, "color") + "</div></div>" +
+          '<div class="opt-group"><div class="opt-label">' + esc(p.sizeLabel) +
+            '<span class="opt-current" id="opt-size-current">' + esc(p.sizes[0]) + "</span></div>" +
+            '<div class="opt-row">' + optButtons(p.sizes, "size") + "</div></div>" +
+          '<p class="opt-summary" id="opt-summary"></p>' +
           '<ul class="modal-points">' + p.points.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
           '<h4 class="modal-stores-head">电话咨询 / 到店购买</h4>' +
           '<p class="modal-stores-sub">本页只展示商品，不在线付款。选一家门店打电话咨询，或导航到店购买。</p>' +
           storesHtml;
+        function renderSummary() {
+          document.getElementById("opt-summary").innerHTML =
+            "已选：<b>" + esc(p.colors[selColor].name) + "</b> · <b>" + esc(p.sizes[selSize]) +
+            "</b>，到店试戴或电话确认库存后再购买。";
+          document.getElementById("opt-color-current").textContent = p.colors[selColor].name;
+          document.getElementById("opt-size-current").textContent = p.sizes[selSize];
+          document.getElementById("modal-visual-svg").innerHTML = productVisual(p, p.colors[selColor].hex);
+        }
+        modalSheet.querySelectorAll(".opt-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var kind = btn.getAttribute("data-kind");
+            var idx = +btn.getAttribute("data-index");
+            if (kind === "color") selColor = idx; else selSize = idx;
+            modalSheet.querySelectorAll('.opt-btn[data-kind="' + kind + '"]').forEach(function (b) {
+              b.setAttribute("aria-pressed", String(+b.getAttribute("data-index") === idx));
+            });
+            renderSummary();
+          });
+        });
+        renderSummary();
         modal.hidden = false;
         modal.classList.add("open");
         modalSheet.scrollTop = 0;
