@@ -287,6 +287,84 @@
       .book-result dd { margin: 0; font-weight: 600; }
       .book-result .tip { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
 
+      /* ---------- Products ---------- */
+      .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (min-width: 680px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+      .product-card {
+        background: var(--surface); border: none; border-radius: 16px; box-shadow: var(--shadow);
+        padding: 0 0 16px; text-align: left; cursor: pointer; font-family: inherit; color: var(--ink);
+        overflow: hidden; display: flex; flex-direction: column; width: 100%;
+      }
+      .product-card:active { transform: scale(.985); }
+      .product-visual {
+        background: var(--surface-2); color: var(--brand);
+        display: flex; align-items: center; justify-content: center;
+        padding: 26px 12px 20px; position: relative;
+      }
+      .product-visual svg { width: 76px; height: 76px; }
+      .product-badge {
+        position: absolute; top: 10px; left: 10px;
+        background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+        border-radius: 999px; padding: 2px 9px;
+      }
+      .product-body { padding: 14px 16px 0; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+      .product-cat { color: var(--brand-deep); font-size: 12px; font-weight: 700; }
+      .product-name { font-size: 16px; font-weight: 700; line-height: 1.35; }
+      .product-desc { color: var(--muted); font-size: 13px; line-height: 1.5; }
+      .product-price { margin-top: auto; padding-top: 8px; color: var(--accent); font-weight: 700; font-size: 14px; }
+      .product-cta { color: var(--brand); font-size: 13px; font-weight: 600; }
+      .product-note { color: var(--muted); font-size: 13px; margin: 12px 2px 0; }
+
+      /* ---------- Product detail modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; z-index: 60; display: none;
+        background: rgba(6, 32, 42, .55);
+        align-items: flex-end; justify-content: center;
+      }
+      .modal-backdrop.open { display: flex; }
+      .modal-sheet {
+        background: var(--surface); color: var(--ink); width: 100%; max-width: 640px;
+        max-height: 92dvh; overflow-y: auto; border-radius: 22px 22px 0 0;
+        padding: 0 20px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (min-width: 680px) {
+        .modal-backdrop { align-items: center; padding: 24px; }
+        .modal-sheet { border-radius: 22px; max-height: 88dvh; }
+      }
+      .modal-visual {
+        background: var(--surface-2); color: var(--brand);
+        margin: 0 -20px; padding: 30px 20px 24px; position: relative;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .modal-visual svg { width: 96px; height: 96px; }
+      .modal-close {
+        position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
+        border: none; border-radius: 50%; background: var(--surface); color: var(--ink);
+        font-size: 18px; cursor: pointer; line-height: 1; font-family: inherit;
+        box-shadow: var(--shadow);
+      }
+      .modal-cat { color: var(--brand-deep); font-size: 13px; font-weight: 700; margin-top: 18px; }
+      .modal-title { margin: 4px 0 0; font-size: 22px; line-height: 1.3; }
+      .modal-price { color: var(--accent); font-weight: 700; font-size: 16px; margin-top: 8px; }
+      .modal-intro { font-size: 15px; line-height: 1.8; margin: 12px 0 0; }
+      .modal-points { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14px; }
+      .modal-points li { padding-left: 18px; position: relative; }
+      .modal-points li::before {
+        content: ""; position: absolute; left: 2px; top: 9px;
+        width: 7px; height: 7px; border-radius: 50%; background: var(--brand);
+      }
+      .modal-stores-head { margin: 22px 0 4px; font-size: 17px; }
+      .modal-stores-sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+      .modal-store {
+        border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 14px;
+        display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;
+      }
+      .modal-store .ms-info { flex: 1; min-width: 190px; }
+      .modal-store .ms-name { font-weight: 700; font-size: 15px; }
+      .modal-store .ms-line { color: var(--muted); font-size: 13px; margin-top: 2px; }
+      .modal-store .ms-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .modal-store .ms-actions .btn { padding: 9px 16px; font-size: 14px; min-height: 42px; }
+
       footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.8; }
     </style>
   </head>
@@ -309,6 +387,7 @@
         <div class="hero-actions">
           <a class="btn btn-light" href="#schedule">查看专家坐诊</a>
           <a class="btn btn-ghost" href="#experts">专家介绍</a>
+          <a class="btn btn-ghost" href="#products">商品展示</a>
           <a class="btn btn-ghost" href="#stores">门店地址电话</a>
         </div>
       </div>
@@ -424,6 +503,16 @@
         </div>
       </section>
 
+      <section id="products" aria-label="商品展示">
+        <div class="sec-head">
+          <h2>商品展示</h2>
+          <span class="sub">点商品看详情，电话咨询或到店购买</span>
+        </div>
+        <div class="chips" id="product-chips" role="group" aria-label="按分类筛选商品"></div>
+        <div class="product-grid" id="product-grid"></div>
+        <p class="product-note">以下为示例商品，价格待定，以各门店实际售价为准；本页只展示，不在线付款。</p>
+      </section>
+
       <section id="stores" aria-label="门店列表">
         <div class="sec-head">
           <h2>门店地址与电话</h2>
@@ -535,6 +624,10 @@
         专家坐诊排班与营业时间以各门店最新通知为准，出行前建议先电话确认。
       </footer>
     </main>
+
+    <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-sheet" id="modal-sheet"></div>
+    </div>
 
     <script>
       var STORES = [
@@ -705,6 +798,116 @@
           "</article>";
         }).join("");
       })();
+
+      /* ---------- 商品展示（示例占位，与小程序同步） ---------- */
+      var PRODUCT_ICONS = {
+        lens: '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><circle cx="48" cy="48" r="34"/><circle cx="48" cy="48" r="20" stroke-dasharray="4 7"/><path d="M30 32a24 24 0 0 1 12-9"/><circle cx="48" cy="48" r="3" fill="currentColor" stroke="none"/></svg>',
+        ortho: '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 48c10-16 24-24 40-24s30 8 40 24c-10 16-24 24-40 24S18 64 8 48Z"/><circle cx="48" cy="48" r="15"/><path d="M36 40a15 15 0 0 1 24 0" stroke-dasharray="3 6"/><circle cx="48" cy="48" r="3" fill="currentColor" stroke="none"/></svg>',
+        frame: '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="36" width="32" height="26" rx="9"/><rect x="56" y="36" width="32" height="26" rx="9"/><path d="M40 44c4-4 12-4 16 0"/><path d="M8 42 4 32M88 42l4-10"/></svg>',
+        care: '<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M48 10c8 13 20 24 20 38a20 20 0 1 1-40 0c0-14 12-25 20-38Z"/><path d="M39 52a10 10 0 0 0 7 11"/></svg>'
+      };
+      var PRODUCTS = [
+        { id: "myopia-lens", name: "青少年近视防控镜片", cat: "镜片", icon: "lens",
+          desc: "为青少年验配的近视防控功能镜片",
+          intro: "针对青少年近视进展设计的防控型镜片，需先到店做视力检查与验光，再根据度数、眼轴等情况由验光师评估是否适合、选哪一款。",
+          points: ["到店验光后按处方定制", "配镜后按门店建议定期复查视力", "具体品牌、型号与价格电话或到店咨询"] },
+        { id: "ortho-k", name: "角膜塑形镜", cat: "角膜塑形镜", icon: "ortho",
+          desc: "夜间佩戴、白天摘镜的塑形镜片",
+          intro: "夜间睡眠时佩戴的硬性角膜接触镜，通过暂时改变角膜形态，让白天不戴眼镜也能看清。属于医疗器械，必须到店检查评估、试戴适配后才能验配。",
+          points: ["验配前需做眼部检查，确认是否适合", "取镜后按医嘱复查，学习摘戴与护理", "具体品牌与价格电话或到店咨询"] },
+        { id: "kids-frame", name: "儿童镜架", cat: "镜架", icon: "frame",
+          desc: "轻便耐用的儿童专用镜架",
+          intro: "为儿童脸型设计的轻质镜架，款式、颜色到店试戴挑选，配合验光度数一起配镜。孩子长得快，建议定期到店检查镜架贴合与度数变化。",
+          points: ["多款式多颜色，到店试戴挑选", "可与防控镜片、普通镜片搭配验配", "具体款式与价格电话或到店咨询"] },
+        { id: "eye-care", name: "护眼用品", cat: "护眼用品", icon: "care",
+          desc: "日常护眼与镜片护理用品",
+          intro: "日常眼部护理与眼镜、角膜塑形镜的护理用品，如护理液、润眼类产品等。各门店在售品类不同，购买前可先电话确认库存。",
+          points: ["角膜塑形镜护理用品请按医嘱选用", "各门店库存不同，建议先电话确认", "具体品类与价格电话或到店咨询"] }
+      ];
+      var productFilter = "全部";
+      function renderProductChips() {
+        var cats = ["全部"];
+        PRODUCTS.forEach(function (p) { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); });
+        var box = document.getElementById("product-chips");
+        box.innerHTML = cats.map(function (c) {
+          return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (productFilter === c) + '">' + esc(c) + "</button>";
+        }).join("");
+        box.querySelectorAll(".chip").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            productFilter = chip.getAttribute("data-cat");
+            renderProductChips();
+            renderProducts();
+          });
+        });
+      }
+      function renderProducts() {
+        var list = PRODUCTS.filter(function (p) { return productFilter === "全部" || p.cat === productFilter; });
+        document.getElementById("product-grid").innerHTML = list.map(function (p) {
+          return '<button type="button" class="product-card" data-product="' + p.id + '" aria-label="查看' + esc(p.name) + '详情">' +
+            '<span class="product-visual">' + PRODUCT_ICONS[p.icon] + '<span class="product-badge">示例</span></span>' +
+            '<span class="product-body">' +
+              '<span class="product-cat">' + esc(p.cat) + "</span>" +
+              '<span class="product-name">' + esc(p.name) + "</span>" +
+              '<span class="product-desc">' + esc(p.desc) + "</span>" +
+              '<span class="product-price">示例 · 价格待定</span>' +
+              '<span class="product-cta">查看详情 · 电话咨询 ›</span>' +
+            "</span></button>";
+        }).join("");
+        document.querySelectorAll(".product-card").forEach(function (card) {
+          card.addEventListener("click", function () { openProduct(card.getAttribute("data-product")); });
+        });
+      }
+      var modal = document.getElementById("product-modal");
+      var modalSheet = document.getElementById("modal-sheet");
+      var lastFocus = null;
+      function openProduct(id) {
+        var p = null;
+        PRODUCTS.forEach(function (x) { if (x.id === id) p = x; });
+        if (!p) return;
+        lastFocus = document.activeElement;
+        var storesHtml = STORES.map(function (s) {
+          var line = [s.address];
+          if (s.hours) line.push("营业 " + s.hours);
+          var call = s.phone
+            ? '<a class="btn btn-brand" href="tel:' + s.phone.replace(/-/g, "") + '">电话咨询 ' + esc(s.phone) + "</a>"
+            : '<span class="no-phone" style="padding:0 16px">电话待补充</span>';
+          return '<div class="modal-store"><div class="ms-info">' +
+            '<div class="ms-name">' + esc(s.name) + "</div>" +
+            '<div class="ms-line">' + esc(line.join(" · ")) + "</div></div>" +
+            '<div class="ms-actions">' + call +
+            '<a class="btn btn-outline" href="' + navUrl(s) + '" target="_blank" rel="noopener">到店购买</a></div></div>';
+        }).join("");
+        modalSheet.innerHTML =
+          '<div class="modal-visual">' + PRODUCT_ICONS[p.icon] +
+            '<span class="product-badge">示例</span>' +
+            '<button type="button" class="modal-close" id="modal-close" aria-label="关闭详情">✕</button></div>' +
+          '<div class="modal-cat">' + esc(p.cat) + "</div>" +
+          '<h3 class="modal-title" id="modal-title">' + esc(p.name) + "</h3>" +
+          '<div class="modal-price">示例 · 价格待定</div>' +
+          '<p class="modal-intro">' + esc(p.intro) + "</p>" +
+          '<ul class="modal-points">' + p.points.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+          '<h4 class="modal-stores-head">电话咨询 / 到店购买</h4>' +
+          '<p class="modal-stores-sub">本页只展示商品，不在线付款。选一家门店打电话咨询，或导航到店购买。</p>' +
+          storesHtml;
+        modal.hidden = false;
+        modal.classList.add("open");
+        modalSheet.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+        document.getElementById("modal-close").addEventListener("click", closeProduct);
+        document.getElementById("modal-close").focus();
+      }
+      function closeProduct() {
+        modal.classList.remove("open");
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeProduct(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeProduct();
+      });
+      renderProductChips();
+      renderProducts();
 
       /* ---------- 预约登记 ---------- */
       (function booking() {
